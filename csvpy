@@ -30,15 +30,15 @@ def main():
 		csv_table = CsvTable(args, filepath)
 
 		if args.html:
-			out = csv_table.to_html(padding=args.padding)
+			out = csv_table.to_html()
 		elif args.json:
-			out = csv_table.to_json(padding=args.padding)
+			out = csv_table.to_json()
 		elif args.markdown:
-			out = csv_table.to_markdown(padding=args.padding)
+			out = csv_table.to_markdown()
 		elif args.xml:
-			out = csv_table.to_xml(padding=args.padding)
+			out = csv_table.to_xml()
 		else:
-			out = csv_table.to_csv(padding=args.padding)
+			out = csv_table.to_csv()
 
 		out.log()
 
