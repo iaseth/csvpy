@@ -3,20 +3,12 @@ from .output import OutputString
 
 
 class Tag:
-	def __init__(self, name, content=None):
+	def __init__(self, name, content=""):
 		self.name = name
 		self.children = []
 		self.content = content
 
-	def __iter__(self):
-		for ch in self.children:
-			yield ch
-
-	def __add__(self, tag):
-		self.children.append(tag)
-		return self
-
-	def create(self, name, content=None):
+	def create(self, name, content=""):
 		tag = Tag(name, content=content)
 		self.children.append(tag)
 		return tag
@@ -36,6 +28,14 @@ class Tag:
 			return str(out)
 		else:
 			return str(self)
+
+	def __iter__(self):
+		for ch in self.children:
+			yield ch
+
+	def __add__(self, tag):
+		self.children.append(tag)
+		return self
 
 	def __str__(self):
 		if self.children:
