@@ -74,7 +74,7 @@ class CsvTable:
 
 	def to_html(self, padding=False):
 		table_tag = self.to_html_tag()
-		self.out(str(table_tag))
+		self.out(table_tag.to_string(padding=padding))
 		return self.out
 
 
@@ -86,7 +86,7 @@ class CsvTable:
 
 	def to_xml(self, padding=False):
 		table_tag = self.to_xml_tag()
-		self.out(str(table_tag))
+		self.out(table_tag.to_string(padding=padding))
 		return self.out
 
 
