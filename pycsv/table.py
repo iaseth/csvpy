@@ -26,6 +26,9 @@ class CsvTable:
 			reader = csv.reader(f)
 			self.rows = [CsvRow(row, self) for row in reader]
 
+		if self.args.clean:
+			self.rows = [r for r in self.rows if r]
+
 		if self.args.limit:
 			self.rows = self.rows[:self.args.limit]
 
