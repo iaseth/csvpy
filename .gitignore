@@ -73,6 +73,9 @@ Thumbs.db
 
 *.lock-wscript
 
+csv
+.zip
+
 temp_epub
 *.epub
 *.mobi
