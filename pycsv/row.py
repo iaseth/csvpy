@@ -12,18 +12,23 @@ class CsvRow:
 		else:
 			return ",".join(self.cols)
 
+	def to_dict(self):
+		jo = {}
+		for header, col in zip(self.table.header, self.cols):
+			jo[header] = col
+		return jo
+
+	def to_html(self, tag="td", padding=False):
+		inner_html = ''.join(f"<{tag}>{c}</{tag}>" for c in self)
+		html = f"<tr>{inner_html}</tr>"
+		return html
+
 	def to_markdown(self, padding=False):
 		if padding:
 			middle = " | ".join([col.rjust(w) for col, w in zip(self.cols, self.table.widths)])
 		else:
 			middle = " | ".join(self.cols)
 		return f"| {middle} |"
-
-	def to_dict(self):
-		jo = {}
-		for header, col in zip(self.table.header, self.cols):
-			jo[header] = col
-		return jo
 
 	def __getitem__(self, i: int):
 		return self.cols[i]

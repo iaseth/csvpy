@@ -45,6 +45,13 @@ class CsvTable:
 		for row in self.rows:
 			print(row.to_csv(padding=padding))
 
+	def output_html(self, padding=False):
+		print("<table>")
+		print(self.header.to_html(tag="th", padding=padding))
+		for row in self.data:
+			print(row.to_html(padding=padding))
+		print("</table>")
+
 	def output_json(self):
 		print(json.dumps(self.to_dict()))
 
