@@ -51,8 +51,9 @@ class CsvTable:
 		return self.out
 
 	def to_json(self, padding=False):
+		indent = "\t" if padding else None
 		self.out.clear()
-		self.out(json.dumps(self.to_dict()))
+		self.out(json.dumps(self.to_dict(), indent=indent))
 		return self.out
 
 	def to_markdown(self, padding=False):
