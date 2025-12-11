@@ -10,7 +10,6 @@ def get_args():
 	parser = argparse.ArgumentParser()
 
 	parser.add_argument("filepaths", nargs="+", help="Input filenames")
-	parser.add_argument("-c", "--container", nargs="+", metavar="SELECTOR", help="CSS selectors for listings container")
 	parser.add_argument("--limit", "-n", type=int, default=0, help="Limit number of rows")
 	parser.add_argument("-o", "--output", help="Optional output filepath", default=None)
 
@@ -18,6 +17,7 @@ def get_args():
 	parser.add_argument("--json", "-j", action='store_true', help="Output JSON", default=False)
 	parser.add_argument("--markdown", "-m", action='store_true', help="Output Markdown", default=False)
 	parser.add_argument("--xml", "-x", action='store_true', help="Output XML", default=False)
+
 	parser.add_argument("--padding", "-p", action='store_true', help="Add padding", default=False)
 	parser.add_argument("--debug", "-z", action='store_true', help="Turn on debug mode", default=False)
 	return parser.parse_args()
@@ -26,17 +26,18 @@ def get_args():
 def main():
 	args = get_args()
 	for filepath in args.filepaths:
-		csv_file = CsvTable(args, filepath)
+		csv_table = CsvTable(args, filepath)
+
 		if args.html:
-			out = csv_file.to_html(padding=args.padding)
+			out = csv_table.to_html(padding=args.padding)
 		elif args.json:
-			out = csv_file.to_json(padding=args.padding)
+			out = csv_table.to_json(padding=args.padding)
 		elif args.markdown:
-			out = csv_file.to_markdown(padding=args.padding)
+			out = csv_table.to_markdown(padding=args.padding)
 		elif args.xml:
-			out = csv_file.to_xml(padding=args.padding)
+			out = csv_table.to_xml(padding=args.padding)
 		else:
-			out = csv_file.to_csv(padding=args.padding)
+			out = csv_table.to_csv(padding=args.padding)
 
 		out.log()
 

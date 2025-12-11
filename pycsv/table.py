@@ -9,8 +9,8 @@ from .tag import Tag
 
 class CsvTable:
 	def __init__(self, args, filepath=None):
-		self.filepath = filepath
 		self.args = args
+		self.filepath = filepath
 		self.out = OutputString()
 
 		self.rows = []
@@ -25,6 +25,9 @@ class CsvTable:
 		with open(filepath, newline='', encoding='utf-8') as f:
 			reader = csv.reader(f)
 			self.rows = [CsvRow(row, self) for row in reader]
+
+		if self.args.limit:
+			self.rows = self.rows[:self.args.limit]
 
 		for row in self.rows:
 			if row:
