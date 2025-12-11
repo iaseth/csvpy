@@ -15,6 +15,8 @@ def get_args():
 	parser.add_argument("-o", "--output", help="Optional output filepath", default=None)
 
 	parser.add_argument("--json", "-j", action='store_true', help="Output JSON", default=False)
+	parser.add_argument("--markdown", "-m", action='store_true', help="Output Markdown", default=False)
+	parser.add_argument("--padding", "-p", action='store_true', help="Add padding", default=False)
 	parser.add_argument("--debug", "-z", action='store_true', help="Turn on debug mode", default=False)
 	return parser.parse_args()
 
@@ -24,9 +26,11 @@ def main():
 	for filepath in args.filepaths:
 		csv_file = CsvTable(args, filepath)
 		if args.json:
-			csv_file.output_json()
+			csv_file.output_json(padding=args.padding)
+		elif args.markdown:
+			csv_file.output_markdown(padding=args.padding)
 		else:
-			csv_file.output_csv()
+			csv_file.output_csv(padding=args.padding)
 
 
 if __name__ == '__main__':

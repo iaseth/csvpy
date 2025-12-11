@@ -18,18 +18,6 @@ class CsvTable:
 		if self.filepath:
 			self.from_csv_file(self.filepath)
 
-	def log(self):
-		print(f"Path: {self.filepath}")
-		for row in self.rows:
-			print(row)
-
-	def output_csv(self, padding=False):
-		for row in self.rows:
-			print(row.to_csv(padding=True))
-
-	def output_json(self):
-		print(json.dumps(self.to_dict()))
-
 	def from_csv_file(self, filepath):
 		with open(filepath, newline='', encoding='utf-8') as f:
 			reader = csv.reader(f)
@@ -46,6 +34,24 @@ class CsvTable:
 			max(len(row[i]) for row in self.rows if row)
 			for i in range(self.n_cols)
 		]
+
+
+	def log(self):
+		print(f"Path: {self.filepath}")
+		for row in self.rows:
+			print(row)
+
+	def output_csv(self, padding=False):
+		for row in self.rows:
+			print(row.to_csv(padding=padding))
+
+	def output_json(self):
+		print(json.dumps(self.to_dict()))
+
+	def output_markdown(self, padding=False):
+		for row in self.rows:
+			print(row.to_markdown(padding=padding))
+
 
 	@property
 	def n_cols(self):

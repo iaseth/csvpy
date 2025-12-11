@@ -12,6 +12,13 @@ class CsvRow:
 		else:
 			return ",".join(self.cols)
 
+	def to_markdown(self, padding=False):
+		if padding:
+			middle = " | ".join([col.rjust(w) for col, w in zip(self.cols, self.table.widths)])
+		else:
+			middle = " | ".join(self.cols)
+		return f"| {middle} |"
+
 	def to_dict(self):
 		jo = {}
 		for header, col in zip(self.table.header, self.cols):
