@@ -30,7 +30,7 @@ class CsvTable:
 			self.rows = [r for r in self.rows if r]
 
 		if self.args.limit:
-			self.rows = self.rows[:self.args.limit]
+			self.rows = self.rows[:self.args.limit+1]
 
 		for row in self.rows:
 			if row:
