@@ -2,7 +2,7 @@
 
 import argparse
 
-from pycsv import CsvFile
+from pycsv import CsvTable
 
 
 
@@ -22,7 +22,7 @@ def get_args():
 def main():
 	args = get_args()
 	for filepath in args.filepaths:
-		csv_file = CsvFile(filepath, args)
+		csv_file = CsvTable(args, filepath)
 		if args.json:
 			csv_file.output_json()
 		else:

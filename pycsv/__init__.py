@@ -1,2 +1,2 @@
 
-from .file import CsvFile
+from .table import CsvTable

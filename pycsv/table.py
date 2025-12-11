@@ -1,15 +1,34 @@
 import csv
+import json
 
 from .row import CsvRow
 
 
 
 class CsvTable:
-	def __init__(self):
+	def __init__(self, args, filepath=None):
+		self.filepath = filepath
+		self.args = args
+
 		self.rows = []
 		self.header = None
-		self.widths = []
 		self.data = []
+		self.widths = []
+
+		if self.filepath:
+			self.from_csv_file(self.filepath)
+
+	def log(self):
+		print(f"Path: {self.filepath}")
+		for row in self.rows:
+			print(row)
+
+	def output_csv(self, padding=False):
+		for row in self.rows:
+			print(row.to_csv(padding=True))
+
+	def output_json(self):
+		print(json.dumps(self.to_dict()))
 
 	def from_csv_file(self, filepath):
 		with open(filepath, newline='', encoding='utf-8') as f:
