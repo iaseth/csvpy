@@ -2,6 +2,8 @@
 
 import argparse
 
+from pycsv import CsvFile
+
 
 
 def get_args():
@@ -19,7 +21,8 @@ def get_args():
 def main():
 	args = get_args()
 	for filepath in args.filepaths:
-		print(f"Path: {filepath}")
+		csv_file = CsvFile(filepath, args)
+		csv_file.log()
 
 
 if __name__ == '__main__':
