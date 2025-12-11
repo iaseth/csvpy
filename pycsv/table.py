@@ -2,6 +2,7 @@ import csv
 import json
 
 from .row import CsvRow
+from .output import OutputString
 
 
 
@@ -9,6 +10,7 @@ class CsvTable:
 	def __init__(self, args, filepath=None):
 		self.filepath = filepath
 		self.args = args
+		self.out = OutputString()
 
 		self.rows = []
 		self.header = None
@@ -41,23 +43,31 @@ class CsvTable:
 		for row in self.rows:
 			print(row)
 
-	def output_csv(self, padding=False):
+	def to_csv(self, padding=False):
+		self.out.clear()
 		for row in self.rows:
-			print(row.to_csv(padding=padding))
+			self.out(row.to_csv(padding=padding))
+		return self.out
 
-	def output_html(self, padding=False):
-		print("<table>")
-		print(self.header.to_html(tag="th", padding=padding))
+	def to_html(self, padding=False):
+		self.out.clear()
+		self.out("<table>")
+		self.out(self.header.to_html(tag="th", padding=padding))
 		for row in self.data:
-			print(row.to_html(padding=padding))
-		print("</table>")
+			self.out(row.to_html(padding=padding))
+		self.out("</table>")
+		return self.out
 
-	def output_json(self):
-		print(json.dumps(self.to_dict()))
+	def to_json(self, padding=False):
+		self.out.clear()
+		self.out(json.dumps(self.to_dict()))
+		return self.out
 
-	def output_markdown(self, padding=False):
+	def to_markdown(self, padding=False):
+		self.out.clear()
 		for row in self.rows:
-			print(row.to_markdown(padding=padding))
+			self.out(row.to_markdown(padding=padding))
+		return self.out
 
 
 	@property

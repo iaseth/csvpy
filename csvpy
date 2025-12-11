@@ -27,13 +27,15 @@ def main():
 	for filepath in args.filepaths:
 		csv_file = CsvTable(args, filepath)
 		if args.html:
-			csv_file.output_html(padding=args.padding)
+			out = csv_file.to_html(padding=args.padding)
 		elif args.json:
-			csv_file.output_json(padding=args.padding)
+			out = csv_file.to_json(padding=args.padding)
 		elif args.markdown:
-			csv_file.output_markdown(padding=args.padding)
+			out = csv_file.to_markdown(padding=args.padding)
 		else:
-			csv_file.output_csv(padding=args.padding)
+			out = csv_file.to_csv(padding=args.padding)
+
+		out.log()
 
 
 if __name__ == '__main__':
