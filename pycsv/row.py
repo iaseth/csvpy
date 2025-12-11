@@ -1,3 +1,4 @@
+from .tag import Tag
 
 
 
@@ -18,10 +19,11 @@ class CsvRow:
 			jo[header] = col
 		return jo
 
-	def to_html(self, tag="td", padding=False):
-		inner_html = ''.join(f"<{tag}>{c}</{tag}>" for c in self)
-		html = f"<tr>{inner_html}</tr>"
-		return html
+	def to_html_tag(self, tag="td", padding=False):
+		tr = Tag("tr")
+		for col in self:
+			tr.create(tag, col)
+		return tr
 
 	def to_markdown(self, padding=False):
 		if padding:

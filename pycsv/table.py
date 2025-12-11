@@ -1,8 +1,9 @@
 import csv
 import json
 
-from .row import CsvRow
 from .output import OutputString
+from .row import CsvRow
+from .tag import Tag
 
 
 
@@ -49,13 +50,19 @@ class CsvTable:
 			self.out(row.to_csv(padding=padding))
 		return self.out
 
+	def to_html_tag(self):
+		table_tag = Tag("table")
+		thead = table_tag.create("thead")
+		thead += self.header.to_html_tag(tag="th")
+
+		tbody = table_tag.create("tbody")
+		for row in self:
+			tbody += row.to_html_tag()
+		return table_tag
+
 	def to_html(self, padding=False):
-		self.out.clear()
-		self.out("<table>")
-		self.out(self.header.to_html(tag="th", padding=padding))
-		for row in self.data:
-			self.out(row.to_html(padding=padding))
-		self.out("</table>")
+		table_tag = self.to_html_tag()
+		self.out(str(table_tag))
 		return self.out
 
 	def to_json(self, padding=False):
