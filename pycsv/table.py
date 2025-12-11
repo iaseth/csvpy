@@ -50,31 +50,31 @@ class CsvTable:
 		for row in self.rows:
 			print(row)
 
-	def to_csv(self, padding=None):
-		if padding is None:
-			padding = self.args.padding
+	def to_csv(self, pretty=None):
+		if pretty is None:
+			pretty = self.args.pretty
 
 		self.out.clear()
 		for row in self.rows:
-			self.out(row.to_csv(padding=padding))
+			self.out(row.to_csv(pretty=pretty))
 		return self.out
 
-	def to_json(self, padding=None):
-		if padding is None:
-			padding = self.args.padding
+	def to_json(self, pretty=None):
+		if pretty is None:
+			pretty = self.args.pretty
 
-		indent = "\t" if padding else None
+		indent = "\t" if pretty else None
 		self.out.clear()
 		self.out(json.dumps(self.to_dict(), indent=indent))
 		return self.out
 
-	def to_markdown(self, padding=None):
-		if padding is None:
-			padding = self.args.padding
+	def to_markdown(self, pretty=None):
+		if pretty is None:
+			pretty = self.args.pretty
 
 		self.out.clear()
 		for row in self.rows:
-			self.out(row.to_markdown(padding=padding))
+			self.out(row.to_markdown(pretty=pretty))
 		return self.out
 
 
@@ -88,12 +88,12 @@ class CsvTable:
 			tbody += row.to_html_tag()
 		return table_tag
 
-	def to_html(self, padding=None):
-		if padding is None:
-			padding = self.args.padding
+	def to_html(self, pretty=None):
+		if pretty is None:
+			pretty = self.args.pretty
 
 		table_tag = self.to_html_tag()
-		self.out(table_tag.to_string(padding=padding))
+		self.out(table_tag.to_string(pretty=pretty))
 		return self.out
 
 
@@ -103,12 +103,12 @@ class CsvTable:
 			table_tag += row.to_xml_tag()
 		return table_tag
 
-	def to_xml(self, padding=None):
-		if padding is None:
-			padding = self.args.padding
+	def to_xml(self, pretty=None):
+		if pretty is None:
+			pretty = self.args.pretty
 
 		table_tag = self.to_xml_tag()
-		self.out(table_tag.to_string(padding=padding))
+		self.out(table_tag.to_string(pretty=pretty))
 		return self.out
 
 

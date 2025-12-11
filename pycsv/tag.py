@@ -21,15 +21,15 @@ class Tag:
 		self.children.append(tag)
 		return tag
 
-	def to_string(self, indent="\t", level=0, padding=False):
-		if padding:
+	def to_string(self, indent="\t", level=0, pretty=False):
+		if pretty:
 			prefix = indent * level
 			out = OutputString()
 
 			if self.children:
 				out(f"{prefix}<{self.name}>")
 				for ch in self.children:
-					out(ch.to_string(indent=indent, level=level+1, padding=padding))
+					out(ch.to_string(indent=indent, level=level+1, pretty=pretty))
 				out(f"{prefix}</{self.name}>")
 			else:
 				out(f"{prefix}<{self.name}>{self.content}</{self.name}>")

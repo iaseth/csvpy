@@ -7,8 +7,8 @@ class CsvRow:
 		self.cols = [c.strip() for c in cols]
 		self.table = table
 
-	def to_csv(self, padding=False):
-		if padding:
+	def to_csv(self, pretty=False):
+		if pretty:
 			return ", ".join([col.rjust(w) for col, w in zip(self.cols, self.table.widths)])
 		else:
 			return ",".join(self.cols)
@@ -31,8 +31,8 @@ class CsvRow:
 			row_tag.create(header, col)
 		return row_tag
 
-	def to_markdown(self, padding=False):
-		if padding:
+	def to_markdown(self, pretty=False):
+		if pretty:
 			middle = " | ".join([col.rjust(w) for col, w in zip(self.cols, self.table.widths)])
 		else:
 			middle = " | ".join(self.cols)
