@@ -19,11 +19,17 @@ class CsvRow:
 			jo[header] = col
 		return jo
 
-	def to_html_tag(self, tag="td", padding=False):
+	def to_html_tag(self, tag="td"):
 		tr = Tag("tr")
 		for col in self:
 			tr.create(tag, col)
 		return tr
+
+	def to_xml_tag(self, tag="row"):
+		row_tag = Tag(tag)
+		for header, col in zip(self.table.header, self):
+			row_tag.create(header, col)
+		return row_tag
 
 	def to_markdown(self, padding=False):
 		if padding:

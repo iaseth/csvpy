@@ -17,6 +17,7 @@ def get_args():
 	parser.add_argument("--html", action='store_true', help="Output HTML", default=False)
 	parser.add_argument("--json", "-j", action='store_true', help="Output JSON", default=False)
 	parser.add_argument("--markdown", "-m", action='store_true', help="Output Markdown", default=False)
+	parser.add_argument("--xml", "-x", action='store_true', help="Output XML", default=False)
 	parser.add_argument("--padding", "-p", action='store_true', help="Add padding", default=False)
 	parser.add_argument("--debug", "-z", action='store_true', help="Turn on debug mode", default=False)
 	return parser.parse_args()
@@ -32,6 +33,8 @@ def main():
 			out = csv_file.to_json(padding=args.padding)
 		elif args.markdown:
 			out = csv_file.to_markdown(padding=args.padding)
+		elif args.xml:
+			out = csv_file.to_xml(padding=args.padding)
 		else:
 			out = csv_file.to_csv(padding=args.padding)
 

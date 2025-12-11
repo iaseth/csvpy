@@ -50,6 +50,18 @@ class CsvTable:
 			self.out(row.to_csv(padding=padding))
 		return self.out
 
+	def to_json(self, padding=False):
+		self.out.clear()
+		self.out(json.dumps(self.to_dict()))
+		return self.out
+
+	def to_markdown(self, padding=False):
+		self.out.clear()
+		for row in self.rows:
+			self.out(row.to_markdown(padding=padding))
+		return self.out
+
+
 	def to_html_tag(self):
 		table_tag = Tag("table")
 		thead = table_tag.create("thead")
@@ -65,15 +77,16 @@ class CsvTable:
 		self.out(str(table_tag))
 		return self.out
 
-	def to_json(self, padding=False):
-		self.out.clear()
-		self.out(json.dumps(self.to_dict()))
-		return self.out
 
-	def to_markdown(self, padding=False):
-		self.out.clear()
-		for row in self.rows:
-			self.out(row.to_markdown(padding=padding))
+	def to_xml_tag(self):
+		table_tag = Tag("data")
+		for row in self:
+			table_tag += row.to_xml_tag()
+		return table_tag
+
+	def to_xml(self, padding=False):
+		table_tag = self.to_xml_tag()
+		self.out(str(table_tag))
 		return self.out
 
 
