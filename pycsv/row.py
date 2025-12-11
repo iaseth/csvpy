@@ -14,9 +14,17 @@ class CsvRow:
 			return ",".join(self.cols)
 
 	def to_dict(self):
+		args = self.table.args
 		jo = {}
 		for header, col in zip(self.table.header, self.cols):
-			jo[header] = col
+			if args.bool and header in args.bool:
+				jo[header] = bool(col)
+			elif args.int and header in args.int:
+				jo[header] = int(col)
+			elif args.float and header in args.float:
+				jo[header] = float(col)
+			else:
+				jo[header] = col
 		return jo
 
 	def to_html_tag(self, tag="td"):

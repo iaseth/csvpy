@@ -10,6 +10,11 @@ def get_args():
 	parser = argparse.ArgumentParser()
 
 	parser.add_argument("filepaths", nargs="+", help="Input filenames")
+
+	parser.add_argument("--bool", "-b", nargs="+", help="Convert columns to boolean")
+	parser.add_argument("--int", "-i", nargs="+", help="Convert columns to integer")
+	parser.add_argument("--float", "-f", nargs="+", help="Convert columns to float")
+
 	parser.add_argument("--limit", "-n", type=int, default=0, help="Limit number of rows")
 	parser.add_argument("-o", "--output", help="Optional output filepath", default=None)
 
