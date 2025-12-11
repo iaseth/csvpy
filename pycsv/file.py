@@ -1,7 +1,6 @@
-import csv
+import json
 
 from .table import CsvTable
-from .row import CsvRow
 
 
 
@@ -10,13 +9,12 @@ class CsvFile:
 		self.filepath = filepath
 		self.args = args
 		self.table = CsvTable()
-
-		with open(self.filepath, newline='', encoding='utf-8') as f:
-			reader = csv.reader(f)
-			self.table.rows = [CsvRow(row, self.table) for row in reader]
+		self.table.from_csv_file(self.filepath)
 
 	def log(self):
 		print(f"Path: {self.filepath}")
-		for row in self.table.rows:
-			print(row)
+		print(self.table.to_dict())
+
+	def output_json(self):
+		print(json.dumps(self.table.to_dict()))
 

@@ -6,6 +6,22 @@ class CsvRow:
 		self.cols = [c.strip() for c in cols]
 		self.table = table
 
+	def to_dict(self):
+		jo = {}
+		for header, col in zip(self.table.header, self.cols):
+			jo[header] = col
+		return jo
+
+	def __iter__(self):
+		for col in self.cols:
+			yield col
+
+	def __bool__(self):
+		return True if self.cols else False
+
+	def __len__(self):
+		return len(self.cols)
+
 	def __repr__(self):
 		return str(self.cols)
 
