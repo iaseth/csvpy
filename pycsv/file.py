@@ -13,7 +13,12 @@ class CsvFile:
 
 	def log(self):
 		print(f"Path: {self.filepath}")
-		print(self.table.to_dict())
+		for row in self.table.rows:
+			print(row)
+
+	def output_csv(self, padding=False):
+		for row in self.table.rows:
+			print(row.to_csv(padding=True))
 
 	def output_json(self):
 		print(json.dumps(self.table.to_dict()))

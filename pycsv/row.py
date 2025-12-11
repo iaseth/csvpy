@@ -6,11 +6,20 @@ class CsvRow:
 		self.cols = [c.strip() for c in cols]
 		self.table = table
 
+	def to_csv(self, padding=False):
+		if padding:
+			return ", ".join([col.rjust(w) for col, w in zip(self.cols, self.table.widths)])
+		else:
+			return ",".join(self.cols)
+
 	def to_dict(self):
 		jo = {}
 		for header, col in zip(self.table.header, self.cols):
 			jo[header] = col
 		return jo
+
+	def __getitem__(self, i: int):
+		return self.cols[i]
 
 	def __iter__(self):
 		for col in self.cols:
