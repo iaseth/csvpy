@@ -26,7 +26,7 @@ def get_args():
 	parser.add_argument("--drop", "-d", nargs="+", help="Drop certain columns")
 	parser.add_argument("--keep", "-k", nargs="+", help="Keep certain columns")
 
-	parser.add_argument("--html", action='store_true', help="Output HTML", default=False)
+	parser.add_argument("--html", "-H", action='store_true', help="Output HTML", default=False)
 	parser.add_argument("--json", "-j", action='store_true', help="Output JSON", default=False)
 	parser.add_argument("--markdown", "-m", action='store_true', help="Output Markdown", default=False)
 	parser.add_argument("--xml", "-x", action='store_true', help="Output XML", default=False)
