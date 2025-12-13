@@ -19,8 +19,8 @@ def get_args():
 	parser.add_argument("--int", "-i", nargs="+", help="Convert columns to integer")
 	parser.add_argument("--float", "-f", nargs="+", help="Convert columns to float")
 
-	parser.add_argument("--lower", nargs="+", help="Convert columns to lowercase")
-	parser.add_argument("--upper", nargs="+", help="Convert columns to uppercase")
+	parser.add_argument("--lower", "-l", nargs="+", help="Convert columns to lowercase")
+	parser.add_argument("--upper", "-u", nargs="+", help="Convert columns to uppercase")
 
 	parser.add_argument("--add", "-a", nargs="+", help="Add empty columns")
 	parser.add_argument("--drop", "-d", nargs="+", help="Drop certain columns")

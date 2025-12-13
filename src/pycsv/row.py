@@ -7,6 +7,9 @@ class CsvRow:
 		self.cols = [c.strip() for c in cols]
 		self.table = table
 
+	def index(self, stuff):
+		return self.cols.index(stuff)
+
 	def to_csv(self, pretty=False):
 		if pretty:
 			return ", ".join([col.rjust(w) for col, w in zip(self.cols, self.table.widths)])
@@ -48,6 +51,9 @@ class CsvRow:
 
 	def __getitem__(self, i: int):
 		return self.cols[i]
+
+	def __setitem__(self, i: int, value):
+		self.cols[i] = value
 
 	def __iter__(self):
 		for col in self.cols:

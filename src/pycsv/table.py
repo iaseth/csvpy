@@ -1,5 +1,6 @@
 import csv
 import json
+import sys
 
 from .output import OutputString
 from .row import CsvRow
@@ -39,10 +40,27 @@ class CsvTable:
 				else:
 					self.data.append(row)
 
+		self.transform(self.args.lower, str.lower)
+		self.transform(self.args.upper, str.upper)
+
 		self.widths = [
 			max(len(row[i]) for row in self.rows if row)
 			for i in range(self.n_cols)
 		]
+
+	def transform(self, col_names, transformer):
+		if col_names:
+			for col_name in col_names:
+				self.transform_one_column(col_name, transformer)
+
+	def transform_one_column(self, col_name, transformer):
+		if not col_name in self.header:
+			print(f"Column not found: '{col_name}'")
+			sys.exit(1)
+
+		cdx = self.header.index(col_name)
+		for row in self.data:
+			row[cdx] = transformer(row[cdx])
 
 
 	def log(self):
